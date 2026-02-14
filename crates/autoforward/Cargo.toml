@@ -1,0 +1,23 @@
+[package]
+name = "autoforward"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "autoforward"
+path = "src/main.rs"
+
+[dependencies]
+autoforward-core = { workspace = true }
+tokio = { workspace = true }
+russh = { workspace = true }
+russh-keys = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+async-trait = "0.1"
+serde_json = "1"
+tokio-util = { version = "0.7", features = ["rt"] }

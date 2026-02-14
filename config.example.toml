@@ -1,0 +1,33 @@
+# autoforward - 設定例
+# デフォルトの配置先: ~/.config/autoforward/config.toml
+
+[connection]
+# ~/.ssh/config の Host 名
+host = "mother-ship"
+# SSH ユーザー名（省略時は現在のユーザー名）
+# user = "bko"
+# SSH ポート（省略時は 22）
+# port = 22
+# 秘密鍵パス（省略時は ssh-agent を使用）
+# identity_file = "~/.ssh/id_ed25519"
+
+[detection]
+# "polling" = SSH 経由で定期的にポートスキャン（クライアントのみ）
+# "agent" = 母艦の autoforward-agent からリアルタイム通知
+mode = "polling"
+# polling モード時のスキャン間隔（秒）
+poll_interval_secs = 3
+# agent モード時のポート（将来用）
+# agent_port = 9876
+
+[filter]
+# 対象ポートレンジ（空なら全ポート対象）
+ranges = ["3000-9000"]
+# レンジ外でも転送を許可するポート
+whitelist = [5432, 6379, 27017]
+# レンジ内でも転送しないポート
+blacklist = [22, 80, 443]
+
+[log]
+# ログレベル: "trace", "debug", "info", "warn", "error"
+level = "info"
